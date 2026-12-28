@@ -31,6 +31,30 @@ const testRule = createRule("detect-css", {
 
 const TESTS = [
   {
+    code: `
+        import { styled } from '@mui/system'
+
+        styled('div')({/*CSS*/})
+        `,
+    count: 1,
+  },
+  {
+    code: `
+        import { styled as makeStyle } from '@mui/material/styles'
+
+        makeStyle(Button)({/*CSS*/})
+        `,
+    count: 1,
+  },
+  {
+    code: `
+        import { styled } from './other'
+
+        styled('div')({})
+        `,
+    count: 0,
+  },
+  {
     code: "foo = {}",
     filename: "test.js",
     count: 0,

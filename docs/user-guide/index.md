@@ -139,6 +139,14 @@ All CSS-related rules are applied to code that passes any of the following check
     </template>
     ```
 
+- Style objects passed to MUI's `styled` from `@mui/system` or `@mui/material/styles`
+
+    ```js
+    import { styled } from "@mui/system"
+
+    const Panel = styled("div")({ color: "darkslategray" })
+    ```
+
 - CSS definition function call for [styled-components](https://styled-components.com/docs/advanced#style-objects)
 
     e.g.

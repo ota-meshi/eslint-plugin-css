@@ -307,6 +307,8 @@ function buildCSSVisitor(
   const attributes = ["style", ...settingsTargetAttributes].map(toRegExp);
 
   const defineFunctions: DefineFunctions = {
+    "@mui/system": [["styled()"]],
+    "@mui/material/styles": [["styled()"]],
     ...normalizeDefineFunctions(settingsTarget.defineFunctions),
     "styled-components": [
       ["default", "/^\\w+$/u"],
